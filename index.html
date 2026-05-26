@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CureBot | Premium Healthcare Appointment Booking System</title>
+  
+  <meta name="description" content="CureBot is a premium healthcare booking system offering clean schedules, real-time slots booking, prescription downloads, and interactive analytics.">
+  <meta name="keywords" content="health, appointment, booking, calendar, schedule, care, clinic, admin, doctor, patient">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Authentication split portal -->
+  <main id="login-view" class="login-container">
+    <div class="login-card-wrapper animate-fade-in">
+      
+      <!-- Brand Sidebar Panel -->
+      <section class="login-brand-panel">
+        <div>
+          <div class="d-flex align-items-center gap-2 mb-4">
+            <div class="logo-icon bg-white text-primary">
+              <i data-lucide="activity"></i>
+            </div>
+            <h3 class="mb-0 fw-bold font-title">CureBot</h3>
+          </div>
+          <h1 class="display-5 fw-extrabold mb-3">Modern Healthcare, Simplified.</h1>
+          <p class="opacity-90 lead">Manage medical consultations, download prescriptions, and access real-time appointment scheduling in a unified clinical dashboard.</p>
+        </div>
+        
+        <div class="mt-5">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="badge bg-white bg-opacity-20 p-2 rounded-circle"><i data-lucide="shield-check" class="text-white"></i></div>
+            <div>
+              <h6 class="mb-0 fw-bold">Fully Secure Records</h6>
+              <small class="opacity-75">HIPAA compliant electronic medical cards</small>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div class="badge bg-white bg-opacity-20 p-2 rounded-circle"><i data-lucide="zap" class="text-white"></i></div>
+            <div>
+              <h6 class="mb-0 fw-bold">Instant Approvals</h6>
+              <small class="opacity-75">Book instantly with direct status responses</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-top border-white border-opacity-20 d-flex justify-content-between align-items-center">
+          <small class="opacity-75">© 2026 CureBot Systems</small>
+          <div class="d-flex gap-2">
+            <span class="badge bg-white bg-opacity-10 text-white rounded-pill px-2">v2.4</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Input Form Panel -->
+      <section class="login-form-panel">
+        <nav class="tab-nav">
+          <button id="tab-login" class="tab-btn active" onclick="switchLoginTab('login')">Sign In</button>
+          <button id="tab-register" class="tab-btn" onclick="switchLoginTab('register')">Create Account</button>
+        </nav>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+          <div class="form-group-custom mb-3">
+            <select id="user-role-select" class="form-control-custom" aria-label="Select User Role" required>
+              <option value="" disabled selected>Select Portal Role</option>
+              <option value="patient">Patient Portal</option>
+              <option value="doctor">Doctor Portal</option>
+              <option value="admin">Admin Portal</option>
+            </select>
+            <i data-lucide="users"></i>
+          </div>
+
+          <div class="form-group-custom mb-3">
+            <input type="email" id="auth-email" class="form-control-custom" placeholder="Email Address" required autocomplete="username">
+            <i data-lucide="mail"></i>
+          </div>
+
+          <div class="form-group-custom mb-3">
+            <input type="password" id="auth-password" class="form-control-custom" placeholder="Security Password" required autocomplete="current-password">
+            <i data-lucide="lock"></i>
+          </div>
+
+          <div id="register-fields" class="d-none animate-fade-in">
+            <div class="form-group-custom mb-3">
+              <input type="text" id="auth-name" class="form-control-custom" placeholder="Full Registered Name">
+              <i data-lucide="user"></i>
+            </div>
+            <div class="form-group-custom mb-3">
+              <input type="tel" id="auth-phone" class="form-control-custom" placeholder="Phone Number">
+              <i data-lucide="phone"></i>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="rememberMe">
+              <label class="form-check-label text-secondary small" for="rememberMe">Keep me signed in</label>
+            </div>
+            <a href="#" class="text-primary small fw-semibold">Forgot Password?</a>
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="btn-custom btn-primary-custom w-100 py-3">
+            <span>Enter Portal</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="mt-4 pt-3 border-top border-light text-center">
+          <p class="text-muted small">Simulate credentials: Choose any role and password to sign in instantly.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Dashboard Workspace Container -->
+  <div id="dashboard-view" class="dashboard-wrapper d-none">
+    
+    <!-- Sidebar Navigation Drawer -->
+    <aside id="sidebar-nav" class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <i data-lucide="activity"></i>
+        </div>
+        <h4 class="mb-0 fw-bold font-title text-gradient">CureBot</h4>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="avatar-wrapper">
+          <img id="sidebar-user-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100" alt="Active Account Avatar" class="sidebar-avatar">
+          <span class="status-dot"></span>
+        </div>
+        <div class="user-info">
+          <h5 id="sidebar-user-name" class="mb-0 text-truncate">shaily patel</h5>
+          <p id="sidebar-user-role" class="mb-0">Patient Account</p>
+        </div>
+      </div>
+
+      <nav class="flex-grow-1">
+        <ul id="sidebar-menu-list" class="sidebar-menu"></ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button onclick="handleLogout()" class="menu-item-link w-100 border-0 bg-transparent text-danger">
+          <i data-lucide="log-out" class="text-danger"></i>
+          <span>Log Out Portal</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      
+      <!-- Top header bar -->
+      <header class="top-header">
+        <div class="d-flex align-items-center gap-3">
+          <button id="sidebar-toggle" class="toggle-sidebar-btn" onclick="toggleSidebarMenu()" aria-label="Toggle Sidebar Drawer">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <h4 id="page-title-breadcrumb" class="mb-0 fw-bold">Dashboard Workspace</h4>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="d-none d-md-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-light border border-light-subtle">
+            <span class="w-2 h-2 rounded-circle bg-success"></span>
+            <span id="role-badge-pill" class="text-muted small fw-semibold text-capitalize">Patient Role</span>
+          </div>
+
+          <button onclick="toggleDarkMode()" class="theme-switch-btn" aria-label="Toggle light/dark theme modes">
+            <i id="theme-switch-icon" data-lucide="moon"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="inner-container">
+        
+        <!-- Patient view -->
+        <section id="patient-dashboard" class="role-dashboard d-none animate-fade-in">
+          
+          <div class="row g-4 mb-4">
+            
+            <div class="col-md-4">
+              <div class="glass-card metric-card">
+                <div class="metric-card-info">
+                  <p>Next Upcoming Appointment</p>
+                  <h5 id="pat-upcoming-date" class="mt-2 mb-1 fw-bold">May 29, 2026</h5>
+                  <h6 id="pat-upcoming-doc" class="text-primary fw-semibold small mb-0"><i data-lucide="stethoscope" class="size-14 align-text-top me-1"></i>Dr. Arjun Rajgor (Cardiology)</h6>
+                </div>
+                <div class="metric-card-icon bg-primary-light text-primary">
+                  <i data-lucide="calendar"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="glass-card metric-card">
+                <div class="metric-card-info">
+                  <p>Total Consultations</p>
+                  <h3 id="pat-total-consults">14</h3>
+                  <span class="text-success small fw-medium"><i data-lucide="trending-up" class="size-14 align-text-top me-1"></i>3 this month</span>
+                </div>
+                <div class="metric-card-icon bg-success-light text-success">
+                  <i data-lucide="activity-square"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="glass-card p-3 d-flex flex-column justify-content-between h-100">
+                <div class="prescription-download-box">
+                  <div class="d-flex align-items-center gap-2">
+                    <i data-lucide="file-text" class="text-primary size-24"></i>
+                    <div>
+                      <h6 class="mb-0 fw-bold">Prescription_Latest.pdf</h6>
+                      <small class="text-muted">Issued by Dr. Arjun Rajgor</small>
+                    </div>
+                  </div>
+                  <button class="btn-custom btn-primary-custom p-2 rounded-circle" onclick="simulatePrescriptionDownload()" aria-label="Download Prescription Document">
+                    <i data-lucide="download" class="size-16"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="row g-4 mb-4">
+            
+            <div class="col-lg-8">
+              <div class="glass-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <div>
+                    <h5 class="fw-bold mb-0">Book an Appointment</h5>
+                    <p class="text-muted small mb-0">Select your specialization and physician to schedule an appointment</p>
+                  </div>
+                  <i data-lucide="stethoscope" class="text-primary"></i>
+                </div>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-secondary" for="book-dept-select">Department / Specialization</label>
+                    <select id="book-dept-select" class="form-control-custom py-2 px-3 ps-4" onchange="filterDoctorsBySpecialty()" aria-label="Select Speciality">
+                      <option value="all">All Departments</option>
+                      <option value="Cardiology">Cardiology</option>
+                      <option value="Neurology">Neurology</option>
+                      <option value="Pediatrics">Pediatrics</option>
+                      <option value="General Health">General Health</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-secondary" for="book-search-input">Search Physician Name</label>
+                    <div class="form-group-custom">
+                      <input type="text" id="book-search-input" class="form-control-custom py-2 px-3 ps-4" placeholder="Type doctor name..." onkeyup="filterDoctorsBySpecialty()">
+                      <i data-lucide="search" class="size-16"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="booking-doctors-grid" class="doctor-cards-grid"></div>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <h5 class="fw-bold mb-3">Schedule Slot</h5>
+                  <div id="booking-calendar-wrapper" class="mini-calendar-wrapper bg-light border border-light-subtle rounded-md mb-3">
+                    <div class="calendar-grid-header">
+                      <h6 id="calendar-header-title" class="fw-bold mb-0 text-primary">May 2026</h6>
+                      <div class="d-flex gap-2">
+                        <button class="btn btn-sm border-0" onclick="changeBookingMonth(-1)" aria-label="Previous Month"><i data-lucide="chevron-left" class="size-16"></i></button>
+                        <button class="btn btn-sm border-0" onclick="changeBookingMonth(1)" aria-label="Next Month"><i data-lucide="chevron-right" class="size-16"></i></button>
+                      </div>
+                    </div>
+                    <div class="calendar-days-grid">
+                      <div class="day-label">S</div>
+                      <div class="day-label">M</div>
+                      <div class="day-label">T</div>
+                      <div class="day-label">W</div>
+                      <div class="day-label">T</div>
+                      <div class="day-label">F</div>
+                      <div class="day-label">S</div>
+                    </div>
+                  </div>
+
+                  <label class="form-label small fw-semibold text-secondary">Real-Time Available Slots</label>
+                  <div id="booking-slots-deck" class="time-slots-container mb-3"></div>
+
+                  <div class="form-group-custom mb-3">
+                    <textarea id="booking-reason-textarea" class="form-control-custom ps-4 pt-3" rows="2" placeholder="Brief reason for consultation..."></textarea>
+                    <i data-lucide="message-square" style="top: 25px;"></i>
+                  </div>
+                </div>
+
+                <button class="btn-custom btn-primary-custom w-100" onclick="submitAppointmentBooking()">
+                  <i data-lucide="plus-circle" class="size-18"></i>
+                  <span>Confirm Schedule</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- History panel -->
+          <div class="glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h5 class="fw-bold mb-1">Medical & Appointment History</h5>
+                <p class="text-muted small mb-0">List of consult logs and active scheduling states</p>
+              </div>
+              <div class="form-group-custom">
+                <input type="text" id="patient-history-search" class="form-control-custom py-2 px-3 ps-4" placeholder="Filter status..." onkeyup="filterPatientHistoryTable()">
+                <i data-lucide="filter" class="size-16"></i>
+              </div>
+            </div>
+
+            <div class="table-responsive-wrapper">
+              <table class="custom-table w-100">
+                <thead>
+                  <tr>
+                    <th>Doctor Name</th>
+                    <th>Department</th>
+                    <th>Date & Hour</th>
+                    <th>Consultation Fee</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="patient-history-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <small class="text-muted">Showing page 1 of 1</small>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-secondary" disabled>Prev</button>
+                <button class="btn btn-sm btn-outline-secondary" disabled>Next</button>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Doctor view -->
+        <section id="doctor-dashboard" class="role-dashboard d-none animate-fade-in">
+          
+          <div class="row g-4 mb-4">
+            
+            <div class="col-lg-5">
+              <div class="glass-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <div>
+                    <h5 class="fw-bold mb-0">Today's Schedule Overview</h5>
+                    <p id="doc-schedule-subtitle" class="text-muted small mb-0">Active agenda events for today</p>
+                  </div>
+                  <div class="badge bg-primary-light text-primary px-3 py-2 rounded-pill small">Daily agenda</div>
+                </div>
+
+                <div id="doctor-agenda-list" class="d-flex flex-column gap-3"></div>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="glass-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <div>
+                    <h5 class="fw-bold mb-0">Pending Appointment Requests</h5>
+                    <p class="text-muted small mb-0">Patient registration logs waiting for clinical confirmations</p>
+                  </div>
+                  <i data-lucide="clock" class="text-warning"></i>
+                </div>
+
+                <div class="table-responsive-wrapper">
+                  <table class="custom-table w-100">
+                    <thead>
+                      <tr>
+                        <th>Patient Name</th>
+                        <th>Preferred Slot</th>
+                        <th>Details/Reason</th>
+                        <th class="text-center">Confirm Operations</th>
+                      </tr>
+                    </thead>
+                    <tbody id="doctor-pending-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h5 class="fw-bold mb-1">My Patient Registry</h5>
+                <p class="text-muted small mb-0">Comprehensive clinical directories with search and treatment prescriptions</p>
+              </div>
+              <div class="form-group-custom">
+                <input type="text" id="doctor-patient-search" class="form-control-custom py-2 px-3 ps-4" placeholder="Filter patient registry..." onkeyup="filterDoctorPatientRegistry()">
+                <i data-lucide="search" class="size-16"></i>
+              </div>
+            </div>
+
+            <div class="table-responsive-wrapper">
+              <table class="custom-table w-100">
+                <thead>
+                  <tr>
+                    <th>Patient Identification</th>
+                    <th>Diagnosis Focus</th>
+                    <th>Registered Phone</th>
+                    <th>Last Visit Date</th>
+                    <th>Prescription Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="doctor-patients-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Admin view -->
+        <section id="admin-dashboard" class="role-dashboard d-none animate-fade-in">
+          
+          <div class="row g-4 mb-4">
+            <div class="col-md-4">
+              <div class="glass-card metric-card">
+                <div class="metric-card-info">
+                  <p>Total Registered Patients</p>
+                  <h3 id="admin-total-patients">1,248</h3>
+                  <span class="text-success small fw-medium"><i data-lucide="arrow-up-right" class="size-14 align-text-top me-1"></i>+12% from last month</span>
+                </div>
+                <div class="metric-card-icon bg-primary-light text-primary">
+                  <i data-lucide="users"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="glass-card metric-card">
+                <div class="metric-card-info">
+                  <p>Active Doctor Profiles</p>
+                  <h3 id="admin-total-doctors">42</h3>
+                  <span class="text-success small fw-medium"><i data-lucide="check" class="size-14 align-text-top me-1"></i>All active</span>
+                </div>
+                <div class="metric-card-icon bg-success-light text-success">
+                  <i data-lucide="stethoscope"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="glass-card metric-card">
+                <div class="metric-card-info">
+                  <p>Appointments Completed</p>
+                  <h3 id="admin-total-appointments">3,892</h3>
+                  <span class="text-success small fw-medium"><i data-lucide="trending-up" class="size-14 align-text-top me-1"></i>+8.5% year-to-date</span>
+                </div>
+                <div class="metric-card-icon bg-warning-light text-warning">
+                  <i data-lucide="check-square"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+              <div class="glass-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <div>
+                    <h5 class="fw-bold mb-0">Hospital Consulting & Billing Metrics</h5>
+                    <p class="text-muted small mb-0">Comprehensive clinical appointment patterns vs overall revenue analytics</p>
+                  </div>
+                  <div class="btn-group btn-group-sm" role="group">
+                    <button type="button" class="btn btn-outline-secondary active" onclick="switchChartDataset('revenue')">Revenue Analytics</button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="switchChartDataset('appointments')">Consultation Fills</button>
+                  </div>
+                </div>
+                
+                <div style="position: relative; height: 320px; width: 100%;">
+                  <canvas id="admin-analytics-chart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <h5 class="fw-bold mb-3">Department Workloads</h5>
+                  <p class="text-muted small mb-4">Real-time breakdown of current doctor allocations across specialties</p>
+                  
+                  <div class="d-flex flex-column gap-3">
+                    <div>
+                      <div class="d-flex justify-content-between small fw-medium mb-1">
+                        <span>Cardiology</span>
+                        <span>40%</span>
+                      </div>
+                      <div class="progress" style="height: 6px;" aria-label="Cardiology Workload Progress">
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: 40%" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="d-flex justify-content-between small fw-medium mb-1">
+                        <span>Neurology</span>
+                        <span>25%</span>
+                      </div>
+                      <div class="progress" style="height: 6px;" aria-label="Neurology Workload Progress">
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="d-flex justify-content-between small fw-medium mb-1">
+                        <span>Pediatrics</span>
+                        <span>20%</span>
+                      </div>
+                      <div class="progress" style="height: 6px;" aria-label="Pediatrics Workload Progress">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 20%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="d-flex justify-content-between small fw-medium mb-1">
+                        <span>General Health</span>
+                        <span>15%</span>
+                      </div>
+                      <div class="progress" style="height: 6px;" aria-label="General Health Workload Progress">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: 15%" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-top border-light">
+                  <div class="d-flex align-items-center gap-2 text-primary small fw-semibold">
+                    <i data-lucide="alert-circle" class="size-16"></i>
+                    <span>All services operating at normal capacities</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h5 class="fw-bold mb-1">Doctor Management registry</h5>
+                <p class="text-muted small mb-0">System configuration panel to onboard, verify and manage medical staff profiles</p>
+              </div>
+              <button class="btn-custom btn-primary-custom" onclick="openModal('add-doctor-modal')">
+                <i data-lucide="plus-circle" class="size-18"></i>
+                <span>Add New Doctor</span>
+              </button>
+            </div>
+
+            <div class="table-responsive-wrapper">
+              <table class="custom-table w-100">
+                <thead>
+                  <tr>
+                    <th>Doctor Name</th>
+                    <th>Department / Specialization</th>
+                    <th>Clinical Available Hours</th>
+                    <th>Consultation Fee</th>
+                    <th>Registry Operations</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-doctors-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Onboard doctor modal -->
+  <div id="add-doctor-modal" class="modal-overlay" onclick="closeModalOnOverlayClick(event, 'add-doctor-modal')">
+    <div class="modal-content-card">
+      <div class="modal-header-custom">
+        <h5 class="fw-bold mb-0">Onboard New Doctor</h5>
+        <button class="btn border-0 p-1" onclick="closeModal('add-doctor-modal')" aria-label="Close modal"><i data-lucide="x"></i></button>
+      </div>
+      <form id="add-doctor-form" onsubmit="handleNewDoctorSubmit(event)">
+        <div class="modal-body-custom">
+          <div class="form-group-custom mb-3">
+            <input type="text" id="doc-form-name" class="form-control-custom" placeholder="Physician Full Name (e.g. Dr. Arthur Pendragon)" required>
+            <i data-lucide="user"></i>
+          </div>
+
+          <div class="form-group-custom mb-3">
+            <select id="doc-form-specialty" class="form-control-custom" aria-label="Select Speciality" required>
+              <option value="" disabled selected>Specialization Department</option>
+              <option value="Cardiology">Cardiology</option>
+              <option value="Neurology">Neurology</option>
+              <option value="Pediatrics">Pediatrics</option>
+              <option value="General Health">General Health</option>
+            </select>
+            <i data-lucide="activity"></i>
+          </div>
+
+          <div class="form-group-custom mb-3">
+            <input type="text" id="doc-form-timings" class="form-control-custom" placeholder="Clinical Work Hours (e.g. 09:00 AM - 04:00 PM)" required>
+            <i data-lucide="clock"></i>
+          </div>
+
+          <div class="form-group-custom mb-3">
+            <input type="number" id="doc-form-fee" class="form-control-custom" placeholder="Consultation Cost (e.g. 150)" required>
+            <i data-lucide="indian-rupee"></i>
+          </div>
+        </div>
+        <div class="modal-footer-custom">
+          <button type="button" class="btn-custom btn-secondary-custom" onclick="closeModal('add-doctor-modal')">Discard</button>
+          <button type="submit" class="btn-custom btn-primary-custom">Save & Activate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Prescription modal -->
+  <div id="add-prescription-modal" class="modal-overlay" onclick="closeModalOnOverlayClick(event, 'add-prescription-modal')">
+    <div class="modal-content-card">
+      <div class="modal-header-custom">
+        <h5 class="fw-bold mb-0">Create Prescription & Medical Records</h5>
+        <button class="btn border-0 p-1" onclick="closeModal('add-prescription-modal')" aria-label="Close modal"><i data-lucide="x"></i></button>
+      </div>
+      <form id="add-prescription-form" onsubmit="handleNewPrescriptionSubmit(event)">
+        <input type="hidden" id="prescription-form-patient-id">
+        <div class="modal-body-custom">
+          <div class="mb-3">
+            <h6 id="prescription-patient-name" class="fw-bold text-primary mb-1">Patient Name</h6>
+            <p id="prescription-patient-desc" class="text-muted small">Treatment configuration records</p>
+          </div>
+
+          <div class="form-group-custom mb-3">
+            <textarea id="prescription-medicines" class="form-control-custom ps-4 pt-3" rows="3" placeholder="Medicine list & Dosage details (e.g., Amoxicillin 500mg, twice a day)" required></textarea>
+            <i data-lucide="pill" style="top: 25px;"></i>
+          </div>
+
+          <div class="form-group-custom mb-3">
+            <textarea id="prescription-remarks" class="form-control-custom ps-4 pt-3" rows="3" placeholder="Clinical remarks & Doctor advice..." required></textarea>
+            <i data-lucide="text-quote" style="top: 25px;"></i>
+          </div>
+        </div>
+        <div class="modal-footer-custom">
+          <button type="button" class="btn-custom btn-secondary-custom" onclick="closeModal('add-prescription-modal')">Cancel</button>
+          <button type="submit" class="btn-custom btn-primary-custom">Commit Prescription</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toasts" class="toast-container"></div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
